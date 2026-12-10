@@ -1,5 +1,13 @@
 # Releasing carculator_two_wheeler 0.1.1
 
+> Next-release dependency: utils **>=1.3.8**, including extras and conda.
+> Publish utils 1.3.8 first. Its GitHub release is currently a draft; install
+> matching source checkouts for candidate verification. Existing published
+> vehicle dependencies already accept 1.3.8 after publication, but installed
+> environments need an explicit utils upgrade. The release record below
+> documents the previous coordinated family release.
+
+
 Publication requires the final release checks below to pass.
 The implausible petrol-efficiency inputs have been corrected with a provisional
 historical prior, documented in `docs/petrol_efficiency.rst`. Review the remaining

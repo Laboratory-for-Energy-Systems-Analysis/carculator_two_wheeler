@@ -5,6 +5,12 @@ it has not yet been published. Older entries, where present, retain their origin
 
 ## [Unreleased]
 
+- Require `carculator_utils>=1.3.8`, including export extras and conda. Battery
+  `energy_storage["origin"]` now selects electricity throughout its upstream
+  supply chain; the existing default `"CN"` changes LCA results. Select
+  `"source"` to preserve the previous geographic supplies. Vehicle-use electricity
+  remains independent. See the shared [battery electricity guide](https://github.com/Laboratory-for-Energy-Systems-Analysis/carculator_utils/blob/master/docs/battery_supply.rst).
+
 - Document optional calendar-year lifecycle schedules and impacts, including
   annual bicycle/motorcycle maintenance, two-year electric-scooter maintenance,
   battery timing, charger boundaries and family-specific disposal treatment.
