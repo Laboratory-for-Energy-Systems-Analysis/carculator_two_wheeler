@@ -42,13 +42,20 @@ def check_inventory(model, expected_replacements):
         for year_index, year in enumerate(model.array.year.values):
             selection = dict(size=size, powertrain="BEV", year=year)
             chemistry = model.energy_storage["electric"][("BEV", size, year)]
-            (battery_row,) = inventory.find_input_indices(
-                (f"market for battery, Li-ion, {chemistry.replace('-', '')}",)
+            battery_name = f"market for battery, Li-ion, {chemistry.replace('-', '')}"
+            battery_rows = inventory.find_input_indices((battery_name,))
+            (battery_row,) = inventory.get_vehicle_supply_indices(
+                battery_name, [vehicle_col]
             )
             pack = model["energy battery mass"].sel(**selection).values.ravel()
             expected_supply = pack * (1 + expected_replacements)
             np.testing.assert_allclose(
                 -inventory.A[:, battery_row, vehicle_col, year_index],
+                expected_supply,
+                rtol=2e-6,
+            )
+            np.testing.assert_allclose(
+                -inventory.A[:, battery_rows, vehicle_col, year_index].sum(axis=1),
                 expected_supply,
                 rtol=2e-6,
             )

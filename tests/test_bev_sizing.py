@@ -96,9 +96,8 @@ def assert_inventory_consistent(model, chemistry):
     electricity_rows = inventory.find_input_indices(
         ("electricity supply for electric vehicles",)
     )
-    (battery_row,) = inventory.find_input_indices(
-        (f"market for battery, Li-ion, {chemistry.replace('-', '')}",)
-    )
+    battery_name = f"market for battery, Li-ion, {chemistry.replace('-', '')}"
+    battery_rows = inventory.find_input_indices((battery_name,))
     for size in model.array.coords["size"].values:
         (transport_col,) = inventory.find_input_indices(
             ("transport, two-wheeler,", "BEV", size)
@@ -108,6 +107,9 @@ def assert_inventory_consistent(model, chemistry):
         )
         (vehicle_col,) = inventory.find_input_indices(
             ("two-wheeler,", "BEV", size), excludes=("transport",)
+        )
+        (battery_row,) = inventory.get_vehicle_supply_indices(
+            battery_name, [vehicle_col]
         )
         selection = dict(size=size, powertrain="BEV")
         expected_grid = (
@@ -138,6 +140,11 @@ def assert_inventory_consistent(model, chemistry):
         )
         np.testing.assert_allclose(
             -inventory.A[:, battery_row, vehicle_col, :], expected_pack, rtol=1e-6
+        )
+        np.testing.assert_allclose(
+            -inventory.A[:, battery_rows, vehicle_col, :].sum(axis=1),
+            expected_pack,
+            rtol=1e-6,
         )
 
 
